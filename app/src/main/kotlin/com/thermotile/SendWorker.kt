@@ -1,5 +1,6 @@
 package com.thermotile
 
+import com.wearcommon.*
 import android.content.Context
 import android.os.VibrationEffect
 import android.os.Vibrator
@@ -52,7 +53,7 @@ class SendWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
         }
         p.mode?.let { m ->
             try {
-                ThermoTileService.client.runScript(m.script)
+                ThermoTileService.client.runScript(m.script, ORIGIN)
                 ThermoTileService.modeWantedAt = System.currentTimeMillis()
                 sent = sent.copy(mode = m)
             } catch (e: IOException) {
@@ -73,7 +74,7 @@ class SendWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
         // After the mode (Heat / Cool / Off put the fan to Auto): a pending fan tap came after the mode tap.
         p.fan?.let { f ->
             try {
-                ThermoTileService.client.runScript(Thermo.fanScript(f))
+                ThermoTileService.client.runScript(Thermo.fanScript(f), ORIGIN)
                 ThermoTileService.fanWantedAt = System.currentTimeMillis()
                 sent = sent.copy(fan = f)
             } catch (e: IOException) {
@@ -135,3 +136,6 @@ class SendWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
         }
     }
 }
+
+/** Tag shown in HA's logbook and the AppDaemon log for presses from this tile. */
+private const val ORIGIN = "pixel watch thermotile"

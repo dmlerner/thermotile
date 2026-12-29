@@ -1,5 +1,6 @@
 package com.thermotile
 
+import com.wearcommon.*
 import android.content.Context
 import android.util.Log
 import androidx.wear.protolayout.ActionBuilders
@@ -202,7 +203,7 @@ class ThermoTileService : TileService() {
 
     private suspend fun fetch(): ThermoState {
         val json = try {
-            client.getStates(ENTITIES)
+            client.getStates(ENTITIES.map { (id, keys) -> Want(id, keys) })
         } catch (e: HaHttpException) {
             if (e.code == 401) throw e
             fetchEach() // e.g. an HA that will not render templates for this token

@@ -1,5 +1,6 @@
-// Versions copied from devtools/wear/noisedose.
+// Plugin versions live in ../common/gradle/libs.versions.toml.
 plugins {
-    id("com.android.application") version "8.6.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.0.20" apply false
+    alias(libs.plugins.android.application) apply false
+    alias(libs.plugins.kotlin.android) apply false
+    alias(libs.plugins.android.library) apply false
 }

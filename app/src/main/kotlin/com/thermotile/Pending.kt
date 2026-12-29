@@ -1,5 +1,6 @@
 package com.thermotile
 
+import com.wearcommon.*
 import java.io.IOException
 
 /**

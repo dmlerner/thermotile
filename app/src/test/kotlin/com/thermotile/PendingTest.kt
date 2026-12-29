@@ -1,5 +1,6 @@
 package com.thermotile
 
+import com.wearcommon.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
