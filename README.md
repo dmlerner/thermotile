@@ -94,7 +94,7 @@ Overrides go in `local.properties` (not committed): `ha.tokenFile`, `ha.urls`,
 ```bash
 ./gradlew :app:testDebugUnitTest          # unit tests (HA client fallback, parsing, clamping)
 ./gradlew :app:assembleRelease            # app/build/outputs/apk/release/app-release.apk
-W=$(adb devices | awk '/WATCHSERIAL1|192.168.0.11/{print $1; exit}')   # watch (connect-watch skill)
+W=$(adb devices -l | awk '/WATCHSERIAL1|device:wisteria/{print $1; exit}')   # watch (connect-watch skill)
 adb -s "$W" install -r app/build/outputs/apk/release/app-release.apk
 ```
 
