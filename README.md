@@ -105,7 +105,7 @@ Release is signed with `~/.android/debug.keystore` (`gradle.properties`, copied 
 
 ## Perf log
 
-The app times what it does and keeps it on the watch (`PerfLog.kt`, shared in `../common`; todo 6sg2).
+The app times what it does and keeps it on the watch (`PerfLog.kt`, shared in `common`; todo 6sg2).
 Recorded, as milliseconds and ok/fail: `ha.<op>.<lan|nabu>.<warm|cold>` per HA attempt (`op` = `get`, `states`,
 `set`, `switch`, `script`, `other`; warm = a call to that URL worked in the last 60 s), `tile.tap` (tap request to
 answer), `tile.redraw` (redraw request to tile built; fail = error or offline), `tile.enter` (count), `tile.send`

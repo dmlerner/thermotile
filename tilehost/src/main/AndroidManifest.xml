@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Exported: the meta tile's LaunchAction starts it from the tile host's process. Own task, one instance. -->
+        <activity
+            android:name="com.tilehost.TileHostActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.tilehost"
+            android:theme="@android:style/Theme.DeviceDefault" />
+    </application>
+</manifest>

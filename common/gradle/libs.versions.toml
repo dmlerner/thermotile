@@ -1,0 +1,31 @@
+# The one version catalog for every watch app (devtools/wear/README.md). Apps load it in settings.gradle.kts:
+#   versionCatalogs { create("libs") { from(files("common/gradle/libs.versions.toml")) } }
+[versions]
+agp = "8.6.1"
+kotlin = "2.0.20"
+protolayout = "1.3.0"
+tiles = "1.5.0"
+coroutines = "1.8.1"
+work = "2.9.1"
+junit = "4.13.2"
+orgJson = "20240303"
+robolectric = "4.15.1"
+androidxTest = "1.6.1"
+
+[libraries]
+protolayout = { module = "androidx.wear.protolayout:protolayout", version.ref = "protolayout" }
+tiles = { module = "androidx.wear.tiles:tiles", version.ref = "tiles" }
+tiles-renderer = { module = "androidx.wear.tiles:tiles-renderer", version.ref = "tiles" }
+coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+coroutines-guava = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-guava", version.ref = "coroutines" }
+coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+junit = { module = "junit:junit", version.ref = "junit" }
+org-json = { module = "org.json:json", version.ref = "orgJson" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTest" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
